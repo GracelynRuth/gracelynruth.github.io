@@ -4,121 +4,78 @@
    Edit your five projects here!
 ================================= */
 
-const artifacts = [
 
+const artifacts = [
     {
         number: "01",
         title: "Emotion Recognition & Neuroscience",
-        category: "RESEARCH / MACHINE LEARNING",
-        image: "images/artifact1.jpg",
-
-        shortDescription:
-            "Exploring how computational models can interpret emotional responses through brain activity.",
-
-        description:
-            "This research project explores the relationship between emotional perception and neural representations. The work involves reviewing bio-inspired deep learning approaches, organizing fMRI and intracranial EEG datasets, and investigating computational models for mapping brain activity to emotional responses.\n\nMy contributions include literature review, neuroimaging data preprocessing, evaluating baseline models, and exploring approaches to represent emotional valence and arousal.",
-
-        technologies: [
-            "Python",
-            "Machine Learning",
-            "fMRI",
-            "Neuroscience",
-            "Data Processing"
+        category: "Neuroscience / Machine Learning",
+        images: [
+            "assets/artifact1.jpg",
+            "assets/artifact1-2.jpg",
+            "assets/artifact1-3.jpg"
         ],
-
-        link: ""
+        shortDescription: "Exploring emotion recognition through brain activity and deep learning.",
+        description: "This research project explores how the human brain processes and interprets emotional visual stimuli. I work with fMRI and intracranial EEG data, investigating preprocessing techniques and machine learning approaches that can connect neural activity with emotional responses. The project combines neuroscience, signal processing, and artificial intelligence to better understand the relationship between brain representations and emotion.",
+        technologies: ["Python", "Machine Learning", "fMRI", "EEG"],
+        link: "#"
     },
-
     {
         number: "02",
         title: "Edge AI & Computer Vision",
-        category: "ARTIFICIAL INTELLIGENCE",
-        image: "images/artifact2.jpg",
-
-        shortDescription:
-            "Deploying AI models and exploring computer vision on NVIDIA Jetson hardware.",
-
-        description:
-            "This project explores the deployment and optimization of artificial intelligence models on edge devices. Using an NVIDIA Jetson platform, I worked with computer vision models and investigated the interaction between hardware and software.\n\nThis experience provided exposure to model inference, GPU acceleration, quantization, and the practical challenges of running AI applications on resource-constrained hardware.",
-
-        technologies: [
-            "Python",
-            "PyTorch",
-            "CUDA",
-            "NVIDIA Jetson",
-            "Computer Vision"
+        category: "Artificial Intelligence",
+        images: [
+            "assets/artifact2.jpg",
+            "assets/artifact2-2.jpg",
+            "assets/artifact2-3.jpg"
         ],
-
-        link: ""
+        shortDescription: "Deploying computer vision models on NVIDIA Jetson hardware.",
+        description: "This project explores the deployment of artificial intelligence models on edge devices. Using an NVIDIA Jetson Orin, I worked with computer vision models and investigated model optimization, quantization, and hardware acceleration. The project emphasizes the challenges of running machine learning applications under memory, computational, and power constraints.",
+        technologies: ["Python", "PyTorch", "CUDA", "NVIDIA Jetson"],
+        link: "#"
     },
-
     {
         number: "03",
-        title: "Reinforcement Learning",
-        category: "ARTIFICIAL INTELLIGENCE",
-        image: "images/artifact3.jpg",
-
-        shortDescription:
-            "Implementing Q-learning and value iteration to solve decision-making problems.",
-
-        description:
-            "This project investigates reinforcement learning through the implementation of Q-learning and value iteration in a gridworld environment.\n\nI explored how exploration strategies, learning rates, discount factors, and stochastic transitions affect an agent's performance. I also compared model-based value iteration with model-free learning through sampled experiences.\n\nThe project strengthened my understanding of Markov decision processes, policy optimization, and reinforcement learning.",
-
-        technologies: [
-            "Python",
-            "Q-Learning",
-            "Value Iteration",
-            "MDPs",
-            "NumPy"
+        title: "Air Pollution Forecasting",
+        category: "Climate Science / Machine Learning",
+        images: [
+            "assets/artifact3.jpg",
+            "assets/artifact3-2.jpg",
+            "assets/artifact3-3.jpg"
         ],
-
-        link: ""
+        shortDescription: "Investigation Air Pollution prediction capabilities in Rural Areas",
+        description: "This project investigates reinforcement learning through the implementation of Q-learning and value iteration algorithms. I explored how agents learn optimal policies through interactions with an environment, examining the effects of exploration, learning rates, initialization, and transition uncertainty. The project provided practical experience with Markov decision processes and model-free learning.",
+        technologies: ["Python", "Machine Learning", "Random Forest", "XGBoost", "Climate Science"],
+        link: "#"
     },
-
     {
         number: "04",
-        title: "Traveling Salesperson Optimization",
-        category: "ALGORITHMS / SOFTWARE",
-        image: "images/artifact4.jpg",
-
-        shortDescription:
-            "Comparing search and optimization algorithms to solve the Traveling Salesperson Problem.",
-
-        description:
-            "This project explores different approaches to solving the Traveling Salesperson Problem, an optimization problem involving finding an efficient route through a collection of cities.\n\nI implemented and evaluated several algorithms, including nearest neighbor, local search, simulated annealing, genetic algorithms, and A* search. I compared solution quality and runtime across different problem sizes.\n\nThis project developed my understanding of heuristic search, optimization, and algorithmic performance.",
-
-        technologies: [
-            "Python",
-            "Algorithms",
-            "Heuristic Search",
-            "Optimization"
+        title: "Over Terrain Vehicle",
+        category: "Robotics",
+        images: [
+            "assets/artifact4.jpg",
+            "assets/artifact4-2.jpg",
+            "assets/artifact4-3.jpg"
         ],
-
-        link: ""
+        shortDescription: "Developing an autonomous robotic vehicle capable of navigating obstacles and responding to its environment.",
+        description: "This robotics project focuses on designing and programming an autonomous Over Terrain Vehicle (OTV) capable of navigating a randomized course. I worked on developing the vehicle's control and navigation logic, integrating sensor inputs, and coordinating hardware and software components to support autonomous movement. Through this project, I explored the challenges of robotics, real-time decision-making, sensor integration, and autonomous navigation.",
+        technologies: ["Arduino", "Circuits", "C", "Hardware"],
+        link: "#"
     },
-
     {
         number: "05",
-        title: "Systems Programming & Cache Management",
-        category: "COMPUTER ENGINEERING",
-        image: "images/artifact5.jpg",
-
-        shortDescription:
-            "Exploring software memory management, page tables, and cache behavior.",
-
-        description:
-            "This project explores low-level software concepts involving memory management, page tables, and cache behavior.\n\nI worked with software-based memory mappings and investigated how access permissions and cache configurations influence program execution. This involved understanding page-table entries, memory permissions, and the relationship between hardware architecture and software behavior.\n\nThe project helped strengthen my understanding of computer architecture and systems-level programming.",
-
-        technologies: [
-            "Python",
-            "Computer Architecture",
-            "Memory Management",
-            "Systems Programming"
+        title: "Volunteer at Samaritan's Purse",
+        category: "Volunteering",
+        images: [
+            "assets/artifact5.jpg",
+            "assets/artifact5-2.jpg",
+            "assets/artifact5-3.jpg"
         ],
-
-        link: ""
+        shortDescription: "Volunteering with Samaritan's Purse to support humanitarian relief efforts and serve communities in need.",
+        description: "This volunteer experience with Samaritan's Purse provided an opportunity to contribute to humanitarian outreach and community service initiatives. Through volunteering, I supported efforts focused on helping individuals and families facing difficult circumstances. This experience strengthened my appreciation for teamwork, service, and the importance of using my time and skills to make a positive impact in the community.",
+        technologies: ["Volunteering"],
+        link: "#"
     }
-
 ];
 
 
@@ -213,57 +170,77 @@ const modalClose = document.getElementById("modalClose");
 let lastFocusedElement = null;
 
 
+
+let currentArtifactIndex = 0;
+let currentSlideIndex = 0;
+
 function openArtifact(index) {
+    currentArtifactIndex = index;
+    currentSlideIndex = 0;
 
     const artifact = artifacts[index];
 
-    lastFocusedElement = document.activeElement;
+    document.getElementById("modalCategory").textContent =
+        artifact.category;
 
-    modalImage.src = artifact.image;
-    modalImage.alt = artifact.title;
+    document.getElementById("modalTitle").textContent =
+        artifact.title;
 
-    modalTitle.textContent = artifact.title;
+    document.getElementById("modalDescription").textContent =
+        artifact.description;
 
-    modalCategory.textContent = artifact.category;
+    document.getElementById("modalSkills").innerHTML =
+        artifact.technologies
+            .map(skill => `<span class="skill-tag">${skill}</span>`)
+            .join("");
 
-    modalDescription.textContent = artifact.description;
+    const link = document.getElementById("modalLink");
+    link.href = artifact.link;
+    link.style.display = artifact.link === "#" ? "none" : "inline-block";
 
-    // Display technology tags
+    showSlide();
 
-    modalSkills.innerHTML = "";
-
-    artifact.technologies.forEach(tech => {
-
-        const tag = document.createElement("span");
-
-        tag.textContent = tech;
-
-        modalSkills.appendChild(tag);
-
-    });
-
-    // Only display the project link if one exists
-
-    if (artifact.link.trim() !== "") {
-
-        modalLink.href = artifact.link;
-        modalLink.style.display = "inline-block";
-
-    } else {
-
-        modalLink.style.display = "none";
-
-    }
-
-    modal.classList.add("active");
-
-    modal.setAttribute("aria-hidden", "false");
-
+    document.getElementById("artifactModal").classList.add("active");
     document.body.style.overflow = "hidden";
-
-    modalClose.focus();
-
 }
+
+function showSlide() {
+    const artifact = artifacts[currentArtifactIndex];
+    const images = artifact.images;
+
+    document.getElementById("modalImage").src =
+        images[currentSlideIndex];
+
+    document.getElementById("slideCounter").textContent =
+        `${currentSlideIndex + 1} / ${images.length}`;
+
+    // Hide arrows when there is only one image
+    document.getElementById("prevSlide").style.display =
+        images.length > 1 ? "block" : "none";
+
+    document.getElementById("nextSlide").style.display =
+        images.length > 1 ? "block" : "none";
+}
+
+function nextSlide() {
+    const images = artifacts[currentArtifactIndex].images;
+
+    currentSlideIndex = (currentSlideIndex + 1) % images.length;
+
+    showSlide();
+}
+
+function prevSlide() {
+    const images = artifacts[currentArtifactIndex].images;
+
+    currentSlideIndex =
+        (currentSlideIndex - 1 + images.length) % images.length;
+
+    showSlide();
+}
+
+document.getElementById("nextSlide").addEventListener("click", nextSlide);
+document.getElementById("prevSlide").addEventListener("click", prevSlide);
 
 
 function closeArtifact() {

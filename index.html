@@ -42,7 +42,7 @@
 
             <p class="eyebrow">
                 <span class="status-dot"></span>
-                COMPUTER ENGINEERING PORTFOLIO
+                PERSONAL PORTFOLIO
             </p>
 
             <h1>
@@ -71,11 +71,11 @@
                 </a>
             </div>
 
-            <div class="hero-meta">
+            <!-- <div class="hero-meta">
                 <span>01 / ENGINEERING</span>
                 <span>02 / RESEARCH</span>
                 <span>03 / INNOVATION</span>
-            </div>
+            </div> -->
 
         </div>
 
@@ -146,7 +146,7 @@
         <div class="about-grid">
 
             <div class="about-image">
-                <img src="images/profile.jpg" alt="Portrait of Gracelyn"
+                <img src="assests/profile.jpg" alt="Portrait of Gracelyn"
                      onerror="this.style.display='none'; this.parentElement.classList.add('image-placeholder');">
                 <span class="image-caption">THE ENGINEER BEHIND THE WORK</span>
             </div>
@@ -239,36 +239,23 @@
                 <h3>From understanding concepts to creating solutions.</h3>
 
                 <p>
-                    My experiences in computer engineering have taught
-                    me that learning extends far beyond understanding
-                    theoretical concepts. Through coursework, projects,
-                    and research, I have learned to apply technical
-                    knowledge to unfamiliar and challenging problems.
+                    Throughout my academic and personal experiences, I have come to understand that learning extends far beyond the classroom. My experiences in computer engineering, research, robotics, and community service have shaped the way I approach challenges, interact with others, and understand my responsibilities. Although these experiences may appear different, they are connected by the values that guide me: curiosity, perseverance, adaptability, and a desire to make a meaningful impact. Together, they have helped me develop not only as a technical problem-solver but also as a more thoughtful and collaborative individual.
                 </p>
 
                 <p>
-                    Working across different areas, including software
-                    development, machine learning, and neuroscience,
-                    has shown me the value of interdisciplinary thinking.
-                    Each experience has challenged me to adapt,
-                    troubleshoot, and approach problems from new
-                    perspectives.
+                    My interest in technology has largely been driven by curiosity and a desire to understand how complex systems work. Through my coursework and research in neuroscience and machine learning, I have explored how computational methods can be applied to questions about human emotion and brain activity. Working with functional magnetic resonance imaging (fMRI) and intracranial EEG data has introduced me to the challenges of processing complex biological information and developing models that can identify meaningful patterns. This experience has taught me that engineering is not limited to building software or hardware; it can also serve as a tool for understanding problems in entirely different disciplines. It has encouraged me to approach unfamiliar subjects with an open mind and recognize the value of interdisciplinary learning.
                 </p>
 
                 <p>
-                    One of the most important lessons I have learned
-                    is that engineering is an iterative process.
-                    Initial approaches do not always work, and progress
-                    often comes through experimentation, collaboration,
-                    and continuous improvement.
+                    Other coursework has challenged me to think about problem-solving from a more mathematical and algorithmic perspective. In my reinforcement learning project, I implemented Q-learning and value iteration to investigate how an agent learns to make decisions within an environment. Comparing different learning rates, exploration strategies, and initialization methods showed me how seemingly small changes can significantly influence an algorithm's performance. Similarly, my Traveling Salesperson Problem project involved implementing and comparing optimization techniques such as nearest neighbor, simulated annealing, genetic algorithms, and A* search. These projects reinforced the importance of experimentation and critical evaluation. Rather than assuming that one approach will always work best, I learned to analyze results, understand tradeoffs, and select solutions based on the problem's requirements.
                 </p>
 
                 <p>
-                    Moving forward, I hope to continue developing my
-                    technical skills while creating technology that
-                    addresses meaningful real-world challenges.
-                    I see every project as an opportunity to learn,
-                    grow, and contribute something new.
+                    Beyond computer engineering, my robotics experience allowed me to apply technical knowledge in a collaborative and hands-on environment. Through developing an autonomous Over Terrain Vehicle, I explored how programming, sensors, and physical hardware must work together to accomplish a shared objective. As part of the coding team, I experienced the challenges of coordinating different components and adapting when the system did not behave as expected. This project taught me that engineering rarely happens in isolation. Communication, teamwork, and the ability to respond to unexpected problems are just as important as technical knowledge.
+                </p>
+
+                <p>
+                    Reflecting on these experiences, I recognize that my learning has been shaped by both the opportunities available to me and the practical realities of the environments in which I have worked. Access to technical resources, collaborative teams, research environments, and hands-on projects has allowed me to explore different interests and develop new skills. At the same time, limitations in computational resources, hardware capabilities, time, and the complexity of unfamiliar problems have taught me to be resourceful and adaptable. Ultimately, these artifacts represent more than individual projects or accomplishments. They illustrate how my interests, values, and experiences have developed together. I have learned to approach challenges with curiosity, remain persistent when solutions are not immediately clear, and recognize the importance of collaboration and service. As I continue pursuing opportunities in software development, artificial intelligence, and robotics, I hope to apply these lessons to projects that combine technical innovation with meaningful real-world impact. My portfolio reflects not only what I have learned, but also the kind of engineer and individual I aspire to become.
                 </p>
 
                 <div class="reflection-footer">
@@ -323,36 +310,42 @@
 
 
     <!-- Artifact Modal -->
-    <div class="modal" id="artifactModal" aria-hidden="true">
+    
+    <div id="artifactModal" class="modal">
+        <div class="modal-content">
 
-        <div class="modal-content" role="dialog"
-             aria-modal="true" aria-labelledby="modalTitle">
+            <button class="modal-close" id="modalClose">&times;</button>
 
-            <button class="modal-close" id="modalClose"
-                    aria-label="Close artifact details">×</button>
+            <div class="slideshow">
+                <button class="slide-btn prev-btn" id="prevSlide">
+                    &#10094;
+                </button>
 
-            <img id="modalImage" src="" alt="">
+                <img id="modalImage" src="" alt="Project image">
+
+                <button class="slide-btn next-btn" id="nextSlide">
+                    &#10095;
+                </button>
+            </div>
+
+            <p class="slide-counter" id="slideCounter">1 / 3</p>
 
             <div class="modal-details">
-
-                <p class="section-label" id="modalCategory"></p>
-
+                <span id="modalCategory"></span>
                 <h2 id="modalTitle"></h2>
 
                 <p id="modalDescription"></p>
 
-                <div class="modal-skills" id="modalSkills"></div>
+                <div id="modalSkills"></div>
 
-                <a id="modalLink" href="#" target="_blank"
-                   rel="noopener noreferrer" class="primary-button">
-                    View Project ↗
+                <a id="modalLink" href="#" target="_blank">
+                    View Project
                 </a>
-
             </div>
 
         </div>
-
     </div>
+
 
 
     <script src="script.js"></script>
