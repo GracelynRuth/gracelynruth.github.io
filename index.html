@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gracelyn | Engineering Portfolio</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="#home" class="logo">G<span>.</span></a>
+
+        <nav>
+            <a href="#about">About</a>
+            <a href="#artifacts">Artifacts</a>
+            <a href="#reflection">Reflection</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <a href="#artifacts" class="nav-button">Explore My Work ↗</a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </header>
+
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+
+        <div class="hero-content">
+
+            <p class="eyebrow">
+                <span class="status-dot"></span>
+                COMPUTER ENGINEERING PORTFOLIO
+            </p>
+
+            <h1>
+                Hello, I'm <span class="gradient-text">Gracelyn.</span>
+            </h1>
+
+            <h2>
+                Building at the intersection of
+                <span id="changing-text">technology and innovation.</span>
+            </h2>
+
+            <p class="hero-description">
+                I'm a Computer Engineering student passionate about
+                software development, artificial intelligence,
+                machine learning, and robotics.
+                I enjoy turning complex ideas into meaningful solutions.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#artifacts" class="primary-button">
+                    Explore My Work ↗
+                </a>
+
+                <a href="#about" class="secondary-button">
+                    Get to Know Me
+                </a>
+            </div>
+
+            <div class="hero-meta">
+                <span>01 / ENGINEERING</span>
+                <span>02 / RESEARCH</span>
+                <span>03 / INNOVATION</span>
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+
+            <div class="visual-glow"></div>
+
+            <div class="visual-card">
+                <div class="visual-top">
+                    <span>CREATIVE ENGINEERING</span>
+                    <span class="live-dot"></span>
+                </div>
+
+                <div class="code-visual">
+                    <p><span class="code-purple">const</span> engineer = {</p>
+                    <p class="indent">name: <span class="code-green">"Gracelyn"</span>,</p>
+                    <p class="indent">interests: [</p>
+                    <p class="indent2">"AI / ML",</p>
+                    <p class="indent2">"Robotics",</p>
+                    <p class="indent2">"Software"</p>
+                    <p class="indent">],</p>
+                    <p class="indent">mindset: <span class="code-green">"Always learning"</span></p>
+                    <p>};</p>
+                </div>
+
+                <div class="visual-bottom">
+                    <span>BUILDING THE FUTURE</span>
+                    <span>● ONLINE</span>
+                </div>
+            </div>
+
+            <div class="floating-tag tag-one">AI + ML</div>
+            <div class="floating-tag tag-two">ENGINEERING</div>
+            <div class="floating-tag tag-three">INNOVATION</div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Epigraph -->
+    <section class="epigraph-section">
+
+        <div class="epigraph-line"></div>
+
+        <p class="section-label">A GUIDING THOUGHT</p>
+
+        <blockquote>
+            "Curiosity turns questions into possibilities,
+            and engineering turns possibilities into reality."
+        </blockquote>
+
+        <p class="epigraph-author">— A philosophy that guides my work</p>
+
+        <div class="epigraph-line"></div>
+
+    </section>
+
+
+    <!-- About Section -->
+    <section id="about" class="about section-container">
+
+        <div class="section-heading">
+            <p class="section-label">01 / ABOUT ME</p>
+            <h2>More than just <span class="gradient-text">code.</span></h2>
+        </div>
+
+        <div class="about-grid">
+
+            <div class="about-image">
+                <img src="images/profile.jpg" alt="Portrait of Gracelyn"
+                     onerror="this.style.display='none'; this.parentElement.classList.add('image-placeholder');">
+                <span class="image-caption">THE ENGINEER BEHIND THE WORK</span>
+            </div>
+
+            <div class="about-content">
+                <h3>Exploring ideas. Building solutions.</h3>
+
+                <p>
+                    I am a Computer Engineering student at the
+                    University of Maryland with interests spanning
+                    software engineering, artificial intelligence,
+                    machine learning, and robotics.
+                </p>
+
+                <p>
+                    My academic and research experiences have allowed
+                    me to apply computational techniques to
+                    interdisciplinary problems, including neuroscience
+                    and environmental science.
+                </p>
+
+                <p>
+                    I enjoy learning new technologies, approaching
+                    difficult problems from different perspectives,
+                    and collaborating to develop creative solutions.
+                </p>
+
+                <div class="skills-container">
+                    <span>Python</span>
+                    <span>C</span>
+                    <span>Java</span>
+                    <span>Rust</span>
+                    <span>Machine Learning</span>
+                    <span>Computer Vision</span>
+                    <span>React</span>
+                    <span>Linux</span>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Artifacts Section -->
+    <section id="artifacts" class="artifacts-section">
+
+        <div class="section-container">
+
+            <div class="section-heading">
+                <p class="section-label">02 / SELECTED WORK</p>
+                <h2>My <span class="gradient-text">Artifacts.</span></h2>
+
+                <p class="section-intro">
+                    A collection of projects, research experiences,
+                    and technical work that demonstrate my growth
+                    as an engineer.
+                </p>
+            </div>
+
+            <div class="artifact-grid" id="artifactGrid">
+                <!-- Project cards are generated using JavaScript -->
+            </div>
+
+            <p class="artifact-instruction">
+                ↗ SELECT AN ARTIFACT TO EXPLORE ITS DETAILS
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Reflection Section -->
+    <section id="reflection" class="reflection section-container">
+
+        <div class="section-heading">
+            <p class="section-label">03 / REFLECTION</p>
+            <h2>Learning through <span class="gradient-text">experience.</span></h2>
+        </div>
+
+        <div class="reflection-card">
+
+            <div class="reflection-number">01</div>
+
+            <div class="reflection-content">
+
+                <p class="section-label">MY ENGINEERING JOURNEY</p>
+
+                <h3>From understanding concepts to creating solutions.</h3>
+
+                <p>
+                    My experiences in computer engineering have taught
+                    me that learning extends far beyond understanding
+                    theoretical concepts. Through coursework, projects,
+                    and research, I have learned to apply technical
+                    knowledge to unfamiliar and challenging problems.
+                </p>
+
+                <p>
+                    Working across different areas, including software
+                    development, machine learning, and neuroscience,
+                    has shown me the value of interdisciplinary thinking.
+                    Each experience has challenged me to adapt,
+                    troubleshoot, and approach problems from new
+                    perspectives.
+                </p>
+
+                <p>
+                    One of the most important lessons I have learned
+                    is that engineering is an iterative process.
+                    Initial approaches do not always work, and progress
+                    often comes through experimentation, collaboration,
+                    and continuous improvement.
+                </p>
+
+                <p>
+                    Moving forward, I hope to continue developing my
+                    technical skills while creating technology that
+                    addresses meaningful real-world challenges.
+                    I see every project as an opportunity to learn,
+                    grow, and contribute something new.
+                </p>
+
+                <div class="reflection-footer">
+                    <span>CONTINUOUS LEARNING</span>
+                    <span>GROWTH THROUGH ENGINEERING</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+
+        <div class="section-container contact-content">
+
+            <p class="section-label">04 / LET'S CONNECT</p>
+
+            <h2>
+                Let's build something
+                <span class="gradient-text">meaningful.</span>
+            </h2>
+
+            <p>
+                I'm always interested in connecting with people,
+                exploring new ideas, and discovering opportunities
+                to create and learn.
+            </p>
+
+            <div class="contact-links">
+                <a href="mailto:YOUR_EMAIL@example.com">Email ↗</a>
+                <a href="https://www.linkedin.com/in/YOUR-LINKEDIN/"
+                   target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                <a href="https://github.com/YOUR-USERNAME"
+                   target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        <span>© 2026 GRACELYN ARUNACHALAM</span>
+        <span>DESIGNED & BUILT WITH HTML, CSS & JAVASCRIPT</span>
+        <a href="#home">BACK TO TOP ↑</a>
+    </footer>
+
+
+    <!-- Artifact Modal -->
+    <div class="modal" id="artifactModal" aria-hidden="true">
+
+        <div class="modal-content" role="dialog"
+             aria-modal="true" aria-labelledby="modalTitle">
+
+            <button class="modal-close" id="modalClose"
+                    aria-label="Close artifact details">×</button>
+
+            <img id="modalImage" src="" alt="">
+
+            <div class="modal-details">
+
+                <p class="section-label" id="modalCategory"></p>
+
+                <h2 id="modalTitle"></h2>
+
+                <p id="modalDescription"></p>
+
+                <div class="modal-skills" id="modalSkills"></div>
+
+                <a id="modalLink" href="#" target="_blank"
+                   rel="noopener noreferrer" class="primary-button">
+                    View Project ↗
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
