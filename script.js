@@ -1,9 +1,7 @@
 
 /* =================================
    ARTIFACT DATA
-   Edit your five projects here!
 ================================= */
-
 
 const artifacts = [
     {
@@ -11,9 +9,9 @@ const artifacts = [
         title: "Emotion Recognition & Neuroscience",
         category: "Neuroscience / Machine Learning",
         images: [
-            "assets/artifact1.jpg",
-            "assets/artifact1-2.jpg",
-            "assets/artifact1-3.jpg"
+            "assets/Emotion_1.jpg",
+            "assets/Emotion_2.png",
+            "assets/Emotion_3.jpeg"
         ],
         shortDescription: "Exploring emotion recognition through brain activity and deep learning.",
         description: "This research project explores how the human brain processes and interprets emotional visual stimuli. I work with fMRI and intracranial EEG data, investigating preprocessing techniques and machine learning approaches that can connect neural activity with emotional responses. The project combines neuroscience, signal processing, and artificial intelligence to better understand the relationship between brain representations and emotion.",
@@ -43,7 +41,7 @@ const artifacts = [
             "assets/artifact3-2.jpg",
             "assets/artifact3-3.jpg"
         ],
-        shortDescription: "Investigation Air Pollution prediction capabilities in Rural Areas",
+        shortDescription: "Investigating air pollution prediction capabilities in rural areas.",
         description: "This project investigates reinforcement learning through the implementation of Q-learning and value iteration algorithms. I explored how agents learn optimal policies through interactions with an environment, examining the effects of exploration, learning rates, initialization, and transition uncertainty. The project provided practical experience with Markov decision processes and model-free learning.",
         technologies: ["Python", "Machine Learning", "Random Forest", "XGBoost", "Climate Science"],
         link: "#"
@@ -72,7 +70,7 @@ const artifacts = [
             "assets/artifact5-3.jpg"
         ],
         shortDescription: "Volunteering with Samaritan's Purse to support humanitarian relief efforts and serve communities in need.",
-        description: "This volunteer experience with Samaritan's Purse provided an opportunity to contribute to humanitarian outreach and community service initiatives. Through volunteering, I supported efforts focused on helping individuals and families facing difficult circumstances. This experience strengthened my appreciation for teamwork, service, and the importance of using my time and skills to make a positive impact in the community.",
+        description: "This volunteer experience with Samaritan's Purse provided an opportunity to contribute to humanitarian outreach and community service initiatives. Through volunteering, I supported efforts focused on helping individuals and families facing difficult circumstances. This experience strengthened my appreciation for teamwork, service, and the importance of making a positive impact in the community.",
         technologies: ["Volunteering"],
         link: "#"
     }
@@ -80,81 +78,90 @@ const artifacts = [
 
 
 /* =================================
-   GENERATE ARTIFACT CARDS
+   ARTIFACT CARDS
 ================================= */
 
 const artifactGrid = document.getElementById("artifactGrid");
 
-artifacts.forEach((artifact, index) => {
+if (artifactGrid) {
 
-    const card = document.createElement("article");
+    artifacts.forEach((artifact, index) => {
 
-    card.className = "artifact-card";
-    card.tabIndex = 0;
-    card.setAttribute("role", "button");
-    card.setAttribute("aria-label", `View ${artifact.title}`);
+        const card = document.createElement("article");
 
-    card.innerHTML = `
+        card.className = "artifact-card";
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        card.setAttribute("aria-label", `View ${artifact.title}`);
 
-        <div class="artifact-image">
+        // Always display the FIRST image in the image array
+        const firstImage = artifact.images[0];
 
-            <img
-                src="${artifact.image}"
-                alt="${artifact.title}"
-                loading="lazy"
-                onerror="this.style.display='none'"
-            >
+        card.innerHTML = `
+            <div class="artifact-image">
 
-            <span class="artifact-category">
-                ${artifact.category}
-            </span>
+                <img
+                    src="${firstImage}"
+                    alt="${artifact.title}"
+                    loading="lazy"
+                >
 
-        </div>
-
-        <div class="artifact-info">
-
-            <span class="artifact-number">
-                ARTIFACT / ${artifact.number}
-            </span>
-
-            <h3>${artifact.title}</h3>
-
-            <p>${artifact.shortDescription}</p>
-
-            <div class="artifact-tech">
-
-                ${artifact.technologies.slice(0, 3).map(tech =>
-                    `<span>${tech}</span>`
-                ).join("")}
+                <span class="artifact-category">
+                    ${artifact.category}
+                </span>
 
             </div>
 
-            <span class="view-project">
-                Explore artifact ↗
-            </span>
+            <div class="artifact-info">
 
-        </div>
+                <span class="artifact-number">
+                    ARTIFACT / ${artifact.number}
+                </span>
 
-    `;
+                <h3>${artifact.title}</h3>
 
-    card.addEventListener("click", () => {
-        openArtifact(index);
-    });
+                <p>${artifact.shortDescription}</p>
 
-    card.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
+                <div class="artifact-tech">
+                    ${artifact.technologies.slice(0, 3).map(tech =>
+                        `<span>${tech}</span>`
+                    ).join("")}
+                </div>
+
+                <span class="view-project">
+                    Explore artifact ↗
+                </span>
+
+            </div>
+        `;
+
+        // Hide only the image if it cannot load
+        const cardImage = card.querySelector("img");
+
+        cardImage.onerror = function () {
+            this.style.display = "none";
+        };
+
+        card.addEventListener("click", () => {
             openArtifact(index);
-        }
+        });
+
+        card.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openArtifact(index);
+            }
+        });
+
+        artifactGrid.appendChild(card);
+
     });
 
-    artifactGrid.appendChild(card);
-
-});
+}
 
 
 /* =================================
-   ARTIFACT MODAL
+   SLIDESHOW / ARTIFACT MODAL
 ================================= */
 
 const modal = document.getElementById("artifactModal");
@@ -167,86 +174,134 @@ const modalSkills = document.getElementById("modalSkills");
 const modalLink = document.getElementById("modalLink");
 const modalClose = document.getElementById("modalClose");
 
-let lastFocusedElement = null;
-
-
+const slideCounter = document.getElementById("slideCounter");
+const nextButton = document.getElementById("nextSlide");
+const prevButton = document.getElementById("prevSlide");
 
 let currentArtifactIndex = 0;
 let currentSlideIndex = 0;
+let lastFocusedElement = null;
 
+
+// Open an artifact
 function openArtifact(index) {
+
+    if (!modal) return;
+
     currentArtifactIndex = index;
     currentSlideIndex = 0;
 
     const artifact = artifacts[index];
 
-    document.getElementById("modalCategory").textContent =
-        artifact.category;
+    if (!artifact) return;
 
-    document.getElementById("modalTitle").textContent =
-        artifact.title;
+    lastFocusedElement = document.activeElement;
 
-    document.getElementById("modalDescription").textContent =
-        artifact.description;
+    modalCategory.textContent = artifact.category;
+    modalTitle.textContent = artifact.title;
+    modalDescription.textContent = artifact.description;
 
-    document.getElementById("modalSkills").innerHTML =
-        artifact.technologies
-            .map(skill => `<span class="skill-tag">${skill}</span>`)
-            .join("");
+    modalSkills.innerHTML = artifact.technologies
+        .map(skill => `<span class="skill-tag">${skill}</span>`)
+        .join("");
 
-    const link = document.getElementById("modalLink");
-    link.href = artifact.link;
-    link.style.display = artifact.link === "#" ? "none" : "inline-block";
+    modalLink.href = artifact.link;
+    modalLink.style.display =
+        artifact.link === "#" ? "none" : "inline-block";
 
+    // Display the first image
     showSlide();
 
-    document.getElementById("artifactModal").classList.add("active");
+    modal.classList.add("active");
+    modal.setAttribute("aria-hidden", "false");
+
     document.body.style.overflow = "hidden";
+
 }
 
+
+// Display the current slideshow image
 function showSlide() {
+
     const artifact = artifacts[currentArtifactIndex];
+
+    if (!artifact || !artifact.images.length) return;
+
     const images = artifact.images;
 
-    document.getElementById("modalImage").src =
-        images[currentSlideIndex];
+    const imagePath = images[currentSlideIndex];
 
-    document.getElementById("slideCounter").textContent =
+    // Reset the image before loading another slide
+    modalImage.style.display = "block";
+    modalImage.alt = artifact.title;
+    modalImage.src = imagePath;
+
+    // Handle an image that cannot be found
+    modalImage.onerror = function () {
+
+        this.style.display = "none";
+
+        slideCounter.textContent =
+            `Image ${currentSlideIndex + 1} of ${images.length} — Image unavailable`;
+
+    };
+
+    // Update image counter
+    slideCounter.textContent =
         `${currentSlideIndex + 1} / ${images.length}`;
 
-    // Hide arrows when there is only one image
-    document.getElementById("prevSlide").style.display =
+    // Show arrows only if there are multiple images
+    prevButton.style.display =
         images.length > 1 ? "block" : "none";
 
-    document.getElementById("nextSlide").style.display =
+    nextButton.style.display =
         images.length > 1 ? "block" : "none";
+
 }
 
+
+// Move to the next image
 function nextSlide() {
+
     const images = artifacts[currentArtifactIndex].images;
 
-    currentSlideIndex = (currentSlideIndex + 1) % images.length;
+    currentSlideIndex =
+        (currentSlideIndex + 1) % images.length;
 
     showSlide();
+
 }
 
+
+// Move to the previous image
 function prevSlide() {
+
     const images = artifacts[currentArtifactIndex].images;
 
     currentSlideIndex =
         (currentSlideIndex - 1 + images.length) % images.length;
 
     showSlide();
+
 }
 
-document.getElementById("nextSlide").addEventListener("click", nextSlide);
-document.getElementById("prevSlide").addEventListener("click", prevSlide);
+
+// Slideshow arrow buttons
+if (nextButton) {
+    nextButton.addEventListener("click", nextSlide);
+}
+
+if (prevButton) {
+    prevButton.addEventListener("click", prevSlide);
+}
 
 
+// Close modal
 function closeArtifact() {
 
-    modal.classList.remove("active");
+    if (!modal) return;
 
+    modal.classList.remove("active");
     modal.setAttribute("aria-hidden", "true");
 
     document.body.style.overflow = "";
@@ -258,28 +313,41 @@ function closeArtifact() {
 }
 
 
-// Close using X button
+// Close button
+if (modalClose) {
+    modalClose.addEventListener("click", closeArtifact);
+}
 
-modalClose.addEventListener("click", closeArtifact);
+
+// Close when clicking outside modal
+if (modal) {
+
+    modal.addEventListener("click", (event) => {
+
+        if (event.target === modal) {
+            closeArtifact();
+        }
+
+    });
+
+}
 
 
-// Close by clicking outside the modal
+// Keyboard controls
+document.addEventListener("keydown", (event) => {
 
-modal.addEventListener("click", (event) => {
+    if (!modal || !modal.classList.contains("active")) return;
 
-    if (event.target === modal) {
+    if (event.key === "Escape") {
         closeArtifact();
     }
 
-});
+    if (event.key === "ArrowRight") {
+        nextSlide();
+    }
 
-
-// Close using Escape key
-
-document.addEventListener("keydown", (event) => {
-
-    if (event.key === "Escape" && modal.classList.contains("active")) {
-        closeArtifact();
+    if (event.key === "ArrowLeft") {
+        prevSlide();
     }
 
 });
@@ -301,21 +369,25 @@ let phraseIndex = 0;
 
 const changingText = document.getElementById("changing-text");
 
-setInterval(() => {
+if (changingText) {
 
-    changingText.style.opacity = 0;
+    setInterval(() => {
 
-    setTimeout(() => {
+        changingText.style.opacity = 0;
 
-        phraseIndex = (phraseIndex + 1) % phrases.length;
+        setTimeout(() => {
 
-        changingText.textContent = phrases[phraseIndex];
+            phraseIndex = (phraseIndex + 1) % phrases.length;
 
-        changingText.style.opacity = 1;
+            changingText.textContent = phrases[phraseIndex];
 
-    }, 300);
+            changingText.style.opacity = 1;
 
-}, 3000);
+        }, 300);
+
+    }, 3000);
+
+}
 
 
 /* =================================
@@ -323,76 +395,82 @@ setInterval(() => {
 ================================= */
 
 const menuToggle = document.getElementById("menuToggle");
-
 const navigation = document.querySelector(".navbar nav");
 
+if (menuToggle && navigation) {
 
-menuToggle.addEventListener("click", () => {
+    menuToggle.addEventListener("click", () => {
 
-    const isOpen = navigation.classList.toggle("active");
+        const isOpen = navigation.classList.toggle("active");
 
-    menuToggle.setAttribute("aria-expanded", isOpen);
+        menuToggle.setAttribute("aria-expanded", isOpen);
 
-    menuToggle.textContent = isOpen ? "×" : "☰";
-
-});
-
-
-// Close mobile menu after clicking a navigation link
-
-document.querySelectorAll(".navbar nav a").forEach(link => {
-
-    link.addEventListener("click", () => {
-
-        navigation.classList.remove("active");
-
-        menuToggle.setAttribute("aria-expanded", "false");
-
-        menuToggle.textContent = "☰";
+        menuToggle.textContent = isOpen ? "×" : "☰";
 
     });
 
-});
+
+    // Close menu after clicking a navigation link
+    document.querySelectorAll(".navbar nav a").forEach(link => {
+
+        link.addEventListener("click", () => {
+
+            navigation.classList.remove("active");
+
+            menuToggle.setAttribute("aria-expanded", "false");
+
+            menuToggle.textContent = "☰";
+
+        });
+
+    });
+
+}
 
 
 /* =================================
    FADE-IN ANIMATIONS
 ================================= */
 
-const observer = new IntersectionObserver((entries) => {
+if ("IntersectionObserver" in window) {
 
-    entries.forEach(entry => {
+    const observer = new IntersectionObserver((entries) => {
 
-        if (entry.isIntersecting) {
+        entries.forEach(entry => {
 
-            entry.target.style.opacity = 1;
+            if (entry.isIntersecting) {
 
-            entry.target.style.transform = "translateY(0)";
+                entry.target.style.opacity = 1;
 
-            observer.unobserve(entry.target);
+                entry.target.style.transform = "translateY(0)";
 
-        }
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.1
+    });
+
+
+    document.querySelectorAll(
+        ".artifact-card, .reflection-card, .about-grid"
+    ).forEach(element => {
+
+        element.style.opacity = 0;
+
+        element.style.transform = "translateY(25px)";
+
+        element.style.transition =
+            "opacity 0.8s ease, transform 0.8s ease";
+
+        observer.observe(element);
 
     });
 
-}, {
-    threshold: 0.1
-});
-
-
-document.querySelectorAll(
-    ".artifact-card, .reflection-card, .about-grid"
-).forEach(element => {
-
-    element.style.opacity = 0;
-
-    element.style.transform = "translateY(25px)";
-
-    element.style.transition = "opacity 0.8s ease, transform 0.8s ease";
-
-    observer.observe(element);
-
-});
+}
 
 
 /* =================================
