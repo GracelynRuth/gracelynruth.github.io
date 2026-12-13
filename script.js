@@ -3,6 +3,7 @@
    ARTIFACT DATA
 ================================= */
 
+
 const artifacts = [
     {
         number: "01",
@@ -14,7 +15,7 @@ const artifacts = [
             "assets/Emotion_3.jpeg"
         ],
         shortDescription: "Exploring emotion recognition through brain activity and deep learning.",
-        description: "This research project explores how the human brain processes and interprets emotional visual stimuli. I work with fMRI and intracranial EEG data, investigating preprocessing techniques and machine learning approaches that can connect neural activity with emotional responses. The project combines neuroscience, signal processing, and artificial intelligence to better understand the relationship between brain representations and emotion.",
+        description: "This research project explores how the human brain processes and interprets emotional visual stimuli. I work with fMRI and intracranial EEG data, investigating preprocessing techniques and machine learning approaches that can connect neural activity with emotional responses.",
         technologies: ["Python", "Machine Learning", "fMRI", "EEG"],
         link: "#"
     },
@@ -23,12 +24,11 @@ const artifacts = [
         title: "Edge AI & Computer Vision",
         category: "Artificial Intelligence",
         images: [
-            "assets/artifact2.jpg",
-            "assets/artifact2-2.jpg",
-            "assets/artifact2-3.jpg"
+            "assets/Jetson_1.jpeg",
+            "assets/Jetson_2.jpeg"
         ],
         shortDescription: "Deploying computer vision models on NVIDIA Jetson hardware.",
-        description: "This project explores the deployment of artificial intelligence models on edge devices. Using an NVIDIA Jetson Orin, I worked with computer vision models and investigated model optimization, quantization, and hardware acceleration. The project emphasizes the challenges of running machine learning applications under memory, computational, and power constraints.",
+        description: "This project explores the deployment of artificial intelligence models on edge devices. Using an NVIDIA Jetson Orin, I worked with computer vision models and investigated model optimization, quantization, and hardware acceleration.",
         technologies: ["Python", "PyTorch", "CUDA", "NVIDIA Jetson"],
         link: "#"
     },
@@ -37,13 +37,12 @@ const artifacts = [
         title: "Air Pollution Forecasting",
         category: "Climate Science / Machine Learning",
         images: [
-            "assets/artifact3.jpg",
-            "assets/artifact3-2.jpg",
-            "assets/artifact3-3.jpg"
+            "assets/Air_1.jpeg",
+            "assets/Air_2.jpeg"
         ],
         shortDescription: "Investigating air pollution prediction capabilities in rural areas.",
-        description: "This project investigates reinforcement learning through the implementation of Q-learning and value iteration algorithms. I explored how agents learn optimal policies through interactions with an environment, examining the effects of exploration, learning rates, initialization, and transition uncertainty. The project provided practical experience with Markov decision processes and model-free learning.",
-        technologies: ["Python", "Machine Learning", "Random Forest", "XGBoost", "Climate Science"],
+        description: "This project investigates the use of machine learning to forecast air pollution, with an emphasis on understanding prediction capabilities in rural areas. It connects computational modeling with environmental data analysis and climate science.",
+        technologies: ["Python", "Machine Learning", "Random Forest", "XGBoost"],
         link: "#"
     },
     {
@@ -51,12 +50,12 @@ const artifacts = [
         title: "Over Terrain Vehicle",
         category: "Robotics",
         images: [
-            "assets/artifact4.jpg",
-            "assets/artifact4-2.jpg",
-            "assets/artifact4-3.jpg"
+            "assets/Robot_1.jpeg",
+            "assets/Robot_2.JPG",
+            "assets/Robot_3.JPG"
         ],
-        shortDescription: "Developing an autonomous robotic vehicle capable of navigating obstacles and responding to its environment.",
-        description: "This robotics project focuses on designing and programming an autonomous Over Terrain Vehicle (OTV) capable of navigating a randomized course. I worked on developing the vehicle's control and navigation logic, integrating sensor inputs, and coordinating hardware and software components to support autonomous movement. Through this project, I explored the challenges of robotics, real-time decision-making, sensor integration, and autonomous navigation.",
+        shortDescription: "Developing an autonomous robotic vehicle capable of navigating obstacles.",
+        description: "This robotics project focuses on designing and programming an autonomous Over Terrain Vehicle (OTV) capable of navigating a randomized course. I worked on developing the vehicle's control and navigation logic, integrating sensor inputs, and coordinating hardware and software components.",
         technologies: ["Arduino", "Circuits", "C", "Hardware"],
         link: "#"
     },
@@ -65,12 +64,10 @@ const artifacts = [
         title: "Volunteer at Samaritan's Purse",
         category: "Volunteering",
         images: [
-            "assets/artifact5.jpg",
-            "assets/artifact5-2.jpg",
-            "assets/artifact5-3.jpg"
+            "assets/artifact5.jpg"
         ],
-        shortDescription: "Volunteering with Samaritan's Purse to support humanitarian relief efforts and serve communities in need.",
-        description: "This volunteer experience with Samaritan's Purse provided an opportunity to contribute to humanitarian outreach and community service initiatives. Through volunteering, I supported efforts focused on helping individuals and families facing difficult circumstances. This experience strengthened my appreciation for teamwork, service, and the importance of making a positive impact in the community.",
+        shortDescription: "Volunteering with Samaritan's Purse to support humanitarian relief efforts.",
+        description: "This volunteer experience provided an opportunity to contribute to humanitarian outreach and community service initiatives. It strengthened my appreciation for teamwork, service, and making a positive impact in the community.",
         technologies: ["Volunteering"],
         link: "#"
     }
