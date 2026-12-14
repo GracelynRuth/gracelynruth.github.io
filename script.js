@@ -64,7 +64,7 @@ const artifacts = [
         title: "Volunteer at Samaritan's Purse",
         category: "Volunteering",
         images: [
-            "assets/artifact5.jpg"
+            "assets/Samaritans.JPG"
         ],
         shortDescription: "Volunteering with Samaritan's Purse to support humanitarian relief efforts.",
         description: "This volunteer experience provided an opportunity to contribute to humanitarian outreach and community service initiatives. It strengthened my appreciation for teamwork, service, and making a positive impact in the community.",
